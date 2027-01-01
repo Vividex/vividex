@@ -361,6 +361,22 @@ img { display: block; max-width: 100%; }
   width: 100%; height: 100%; display: block; object-fit: contain;
   object-position: center; user-select: none;
 }
+/* One project, several pictures: they sit in one frame and cross-fade */
+.cat-shot-set { position: relative; }
+.cat-shot-set img {
+  position: absolute; inset: 0; opacity: 0; visibility: hidden;
+  transition: opacity 0.35s var(--ease), visibility 0s linear 0.35s;
+}
+.cat-shot-set img.is-shown { opacity: 1; visibility: visible; transition-delay: 0s; }
+.cat-views { display: flex; gap: 20px; margin: -8px 0 12px; }
+.cat-views[hidden] { display: none; }
+.cat-views button {
+  min-height: 44px; padding: 0; background: none; color: var(--muted);
+  font-size: 0.82rem; font-weight: 500; transition: color 0.2s;
+}
+.cat-views button:hover { color: var(--white); }
+.cat-views button[aria-pressed="true"] { color: var(--white); text-decoration: underline; text-decoration-color: #2b75ff; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.cat-views button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 .cat-caption {
   padding: 20px 23px 24px;
   display: flex; flex-direction: column; flex: 1;
@@ -409,6 +425,7 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .cat-progress-fill { transition: none; }
   .cat-card { transition: none; }
+  .cat-shot-set img, .cat-views button { transition: none; }
 }
 
 .more-projects {

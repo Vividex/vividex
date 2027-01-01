@@ -105,6 +105,18 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   render(0);
 })();
 
+/* ── Several pictures in one project card ── */
+document.querySelectorAll('.cat-views').forEach(views => {
+  const frame = views.closest('.cat-card').querySelector('.cat-shot-set');
+  const pictures = Array.from(frame.querySelectorAll('img'));
+  const buttons = Array.from(views.querySelectorAll('button'));
+  buttons.forEach((button, index) => button.addEventListener('click', () => {
+    pictures.forEach((picture, i) => picture.classList.toggle('is-shown', i === index));
+    buttons.forEach((other, i) => other.setAttribute('aria-pressed', String(i === index)));
+  }));
+  views.hidden = false;
+});
+
 /* ── Site circuit backgrounds ── */
 (function () {
   document.querySelectorAll('main > section, body > .footer').forEach((surface, surfaceIndex) => {

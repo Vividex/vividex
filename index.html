@@ -187,13 +187,20 @@
           </article>
 
           <article class="cat-card" role="group" aria-roledescription="slide" aria-label="3 of 3: JetFit">
-            <div class="cat-shot">
-              <img src="assets/jetfit-dashboard.png" alt="Actual JetFit coach dashboard showing client overview, sessions, and quick actions" loading="lazy" width="1920" height="910" draggable="false">
+            <div class="cat-shot cat-shot-set" id="jetfit-views">
+              <img class="is-shown" src="assets/jetfit-coach-dashboard.webp" alt="JetFit coach dashboard showing a coach's clients, their latest check-ins and who needs attention." loading="lazy" width="1920" height="1200" draggable="false">
+              <img src="assets/jetfit-program.webp" alt="JetFit program page showing a four-day strength program laid out by day of the week." loading="lazy" width="1920" height="1200" draggable="false">
+              <img src="assets/jetfit-client-phone.webp" alt="JetFit on a client's phone: today's workout, bodyweight, steps and nutrition progress." loading="lazy" width="720" height="1558" draggable="false">
             </div>
             <div class="cat-caption">
+              <div class="cat-views" role="group" aria-label="JetFit pictures" hidden>
+                <button type="button" aria-pressed="true" aria-controls="jetfit-views">Dashboard</button>
+                <button type="button" aria-pressed="false" aria-controls="jetfit-views">Program</button>
+                <button type="button" aria-pressed="false" aria-controls="jetfit-views">Client phone</button>
+              </div>
               <div class="cat-tags"><span>SaaS</span><span>Web Application</span><span>Coaching Platform</span></div>
               <h3 class="cat-name">JetFit</h3>
-              <p class="cat-desc">A client management platform for online fitness coaches. Onboarding, workout programming, nutrition tracking with barcode scanning, weekly check-ins, messaging, and direct invoicing.</p>
+              <p class="cat-desc">A coaching platform for online fitness coaches: client onboarding, coach-built workouts, nutrition tracking with barcode food lookup, weekly check-ins, messaging and a client community.</p>
               <a class="cat-link" href="https://jetfit.com.au" target="_blank" rel="noopener noreferrer">Visit JetFit ↗</a>
             </div>
           </article>
