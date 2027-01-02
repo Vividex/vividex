@@ -73,6 +73,8 @@ h1 span { display: block; color: var(--cyan); }
 .shot:hover .expand { color: var(--cyan); }
 figcaption { position: relative; margin: 22px 0 0; padding-left: 18px; border-left: 2px solid #277cff; }
 figcaption a { font: 600 1.05rem/1.4 var(--fd); }
+.context-link { color: #d8edff; font: inherit; text-decoration: underline; text-decoration-color: #418cff; text-underline-offset: .22em; }
+.context-link:hover { color: var(--cyan); }
 figcaption p { font-size: .94rem; color: var(--copy); line-height: 1.58; max-width: 60ch; margin-top: 6px; }
 .zoom { max-width: 96vw; max-height: 96dvh; margin: auto; background: #030712; border: 1px solid #486588; border-radius: 12px; }
 .zoom::backdrop { background: #01050dee; }

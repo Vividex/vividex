@@ -1,0 +1,87 @@
+/* JetFit case study. Device frames use the original app captures. */
+.stage { grid-template-columns: 42fr 54fr; }
+.service-hero { padding-bottom: clamp(60px, 7vw, 106px); }
+.service-hero::after { opacity: .5; }
+h1 { font-size: 14.6cqi; }
+.lead { max-width: 43ch; }
+.devices { margin-top: 36px; }
+.pair { position: relative; aspect-ratio: 1.55; isolation: isolate; margin-inline: 1%; }
+.pair::before {
+  content: ""; position: absolute; inset: 26% 12% 5%;
+  border-radius: 50%; box-shadow: 0 32px 96px #004bff8c;
+}
+.pair a {
+  display: block; position: absolute; background: #070b10;
+  box-shadow: 0 18px 42px #01050ca1, inset 0 1px 1px #b5d5ff69;
+  border: 1px solid #7389a6; cursor: zoom-in;
+}
+.pair a:hover, .detail:hover { border-color: var(--cyan); }
+.pair img, .detail img { width: 100%; height: auto; }
+.desktop-screen { top: 0; width: 93%; border-radius: 2.4% / 3.8%; padding: 1.05%; }
+.desktop-screen img { border-radius: 1.4% / 2.25%; }
+.desktop-screen::after {
+  content: ""; display: block; position: absolute; left: -2.4%; top: 99.8%;
+  width: 104.8%; height: 3.8%; border-radius: 2px 2px 4% 4% / 2px 2px 100% 100%;
+  background: linear-gradient(#abb7ce, #44526a 38%, #0d1829 90%);
+}
+.phone-screen {
+  bottom: 0; right: 0; width: 23.5%; padding: .85%;
+  border-radius: 16% / 8%; outline: 1px solid #060b1e;
+}
+.phone-screen img { border-radius: 13% / 6.5%; }
+.devices figcaption {
+  border: 0; padding: 0; color: var(--copy); font-size: .82rem;
+  text-align: center; margin: 23px 0 0;
+}
+.devices figcaption span { padding-inline: 6px; }
+.guide strong, .story strong { color: #fff; font-weight: 600; }
+.steps { margin-top: 44px; }
+.step {
+  display: grid; align-items: center; grid-template-columns: 44fr 49fr; gap: 7%;
+  scroll-margin-top: 120px;
+}
+.step > * { min-width: 0; }
+.step[hidden] { display: none; }
+.step + .step { margin-top: 52px; }
+.enhanced .step { margin: 0; }
+.step h3 { font-size: clamp(1.55rem, 2.15vw, 2.35rem); letter-spacing: -.04em; line-height: 1.2; }
+.step p, .story p, .product { color: var(--copy); line-height: 1.72; font-size: clamp(1rem, 1.2vw, 1.12rem); }
+.step p, .story p + p, .product { margin-top: 18px; }
+.detail { border: 1px solid #394d6b; border-radius: 10px; overflow: hidden; cursor: zoom-in; background: #101010; }
+.detail span {
+  display: flex; justify-content: space-between; align-items: center; font-size: .91rem;
+  border-top: 1px solid #273956; background: #0a1425; padding: 10px 18px;
+}
+.detail b { color: var(--cyan); font-size: 1.2rem; }
+.crop { aspect-ratio: 2.6; position: relative; overflow: hidden; }
+.crop img { position: absolute; max-width: none; }
+/* Show the matched session or check-in counts at a readable scale. */
+.plan-detail img { width: 182%; top: -192%; left: -34%; }
+.phone-detail img { width: 93%; top: -62%; left: 3.5%; }
+.review-detail img { width: 118%; left: -16.8%; top: -10%; }
+.story a, .product a {
+  text-decoration: underline; text-underline-offset: .25em;
+  text-decoration-color: #327dff; color: white;
+}
+.story a:hover, .product a:hover { color: var(--cyan); }
+.next-project { background: radial-gradient(ellipse at left bottom, #092351, transparent 70%), var(--deep); }
+.zoom form { align-items: center; justify-content: space-between; }
+.zoom form a { font-size: .87rem; color: #d2e5ff; padding: 6px 12px; }
+.zoom form a span { color: var(--cyan); }
+.zoom img { margin-inline: auto; }
+@media (max-width: 960px) {
+  .stage, .step { grid-template-columns: 1fr; gap: 32px; }
+  .intro { max-width: 560px; }
+  .devices { width: min(100%, 650px); margin: 8px auto 0; }
+  .step, .story { max-width: 680px; }
+}
+@media (max-width: 640px) {
+  .devices figcaption { font-size: .75rem; margin-top: 16px; }
+  .devices figcaption span { padding-inline: 1px; }
+  .service-hero { padding-bottom: 44px; }
+  .steps { margin-top: 30px; }
+  .choices a { font-size: .88rem; }
+  .choices { gap: 10px; }
+  .step { gap: 24px; }
+  .detail span { padding: 9px 14px; }
+}
