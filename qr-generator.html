@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Create free QR codes for websites, Wi-Fi, contact details, SMS and more. Customise colours and download high-resolution PNG or SVG QR codes. No signup or expiry.">
+  <meta name="description" content="Make a free QR code for your website, business card or Wi-Fi. Share contact details with a vCard, add your logo and download an SVG or PNG without signing up.">
   <meta name="theme-color" content="#05070b">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://vividex.au/assets/vividex-link-preview.jpg">
@@ -12,7 +12,7 @@
   <meta property="og:image:alt" content="The Vividex home page: Software built around your business.">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:title" content="Free QR Code Generator | Vividex">
-  <meta property="og:description" content="Make custom, downloadable QR codes for free. No account, no tracking and no subscription.">
+  <meta property="og:description" content="Turn a website link or a vCard into a QR code for your business card. Add your colours and logo, then download a free SVG or PNG.">
   <meta property="og:url" content="https://vividex.au/qr-generator">
   <title>Free QR Code Generator | Custom PNG &amp; SVG | Vividex</title>
   <link rel="canonical" href="https://vividex.au/qr-generator">
@@ -31,7 +31,7 @@
     "applicationCategory":"UtilitiesApplication",
     "operatingSystem":"Any",
     "isAccessibleForFree":true,
-    "description":"Create and customise static QR codes in your browser. Download printable PNG and SVG files without an account.",
+    "description":"Create static QR codes for websites, contact cards (vCard), Wi-Fi and more in your browser. Download SVG or PNG files without an account.",
     "offers":{"@type":"Offer","price":"0","priceCurrency":"AUD"},
     "publisher":{"@type":"Organization","name":"Vividex","url":"https://vividex.au"}
   }</script>
@@ -76,12 +76,12 @@
       <div class="qr-hero-inner">
         <div class="qr-eyebrow"><span class="qr-glow-dot" aria-hidden="true"></span> FREE VIVIDEX TOOLS <span class="qr-eyebrow-line" aria-hidden="true"></span> 01 / QR GENERATOR</div>
         <h1 id="qr-title">Create a QR code.<br><span>Make it yours.</span></h1>
-        <p class="qr-hero-lead">Sharp, scan-ready QR codes for websites, Wi-Fi, contact details and more. Customise your code, then download it for print or digital use. Free, with no account required.</p>
-        <div class="qr-hero-points" aria-label="What you get">
-          <span><i aria-hidden="true">✓</i> Unlimited static codes</span>
-          <span><i aria-hidden="true">✓</i> PNG + SVG downloads</span>
-          <span><i aria-hidden="true">✓</i> Created in your browser</span>
-        </div>
+        <p class="qr-hero-lead">Make a free QR code for your website, business card, Wi-Fi and more. Add your colours and logo, then download a PNG or SVG. No account required.</p>
+        <nav class="qr-shortcuts" aria-label="QR code shortcuts">
+          <a href="#website">Link to a website <span aria-hidden="true">↓</span></a>
+          <a href="#business-card">Create a contact card <span aria-hidden="true">↓</span></a>
+          <a class="qr-guide-link" href="#print-guide">Business card print guide</a>
+        </nav>
       </div>
       <div class="qr-hero-decoration" aria-hidden="true"><div class="qr-deco-frame"><div class="qr-deco-grid"></div><div class="qr-deco-core"></div></div></div>
     </section>
@@ -93,8 +93,9 @@
         <p>Choose what your QR code contains, customise the design and save it instantly.</p>
       </div>
 
-      <div class="qr-builder-grid">
-        <div class="qr-builder-main">
+      <noscript>Enable JavaScript to create and download a QR code in your browser.</noscript>
+      <div class="qr-builder-grid" id="website">
+        <div class="qr-builder-main" id="business-card">
           <div class="qr-panel qr-content-panel">
             <div class="qr-panel-heading"><div><span class="qr-step">STEP 01</span><h3>Choose your content</h3></div><span class="qr-panel-aside">7 formats</span></div>
             <div class="qr-tabs" role="tablist" aria-label="QR code content type">
@@ -109,8 +110,8 @@
             <form id="qr-form" novalidate>
               <div class="qr-fields" id="panel-url" role="tabpanel" aria-labelledby="tab-url" data-panel="url">
                 <label for="qr-url">Website URL</label>
-                <input id="qr-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="https://yourwebsite.com.au" value="https://vividex.au" maxlength="2400">
-                <p class="qr-field-help">We'll automatically add https:// if you enter a domain without it.</p>
+                <input id="qr-url" type="text" inputmode="url" autocomplete="url" placeholder="https://yourwebsite.com.au" value="https://vividex.au" maxlength="2400" aria-describedby="qr-url-help">
+                <p id="qr-url-help" class="qr-field-help">Replace the example with your page address. We'll add https:// if you enter a domain without it.</p>
               </div>
               <div class="qr-fields" id="panel-text" role="tabpanel" aria-labelledby="tab-text" data-panel="text" hidden>
                 <label for="qr-text">Text to encode</label>
@@ -140,6 +141,7 @@
                 <label for="qr-sms-message">Message <span class="qr-optional">optional</span></label><textarea id="qr-sms-message" rows="3" maxlength="1200" placeholder="Type a pre-filled SMS message"></textarea>
               </div>
               <div class="qr-fields" id="panel-contact" role="tabpanel" aria-labelledby="tab-contact" data-panel="contact" hidden>
+                <p class="qr-vcard-help">Enter a first or last name to create a vCard. Anyone who scans the code can read the details you include.</p>
                 <div class="qr-input-row">
                   <div><label for="qr-contact-first">First name</label><input id="qr-contact-first" type="text" autocomplete="given-name" placeholder="First name" maxlength="80"></div>
                   <div><label for="qr-contact-last">Last name</label><input id="qr-contact-last" type="text" autocomplete="family-name" placeholder="Last name" maxlength="80"></div>
@@ -148,9 +150,10 @@
                 <label for="qr-contact-phone">Phone <span class="qr-optional">optional</span></label><input id="qr-contact-phone" type="tel" autocomplete="tel" placeholder="+61 400 000 000">
                 <label for="qr-contact-email">Email <span class="qr-optional">optional</span></label><input id="qr-contact-email" type="email" autocomplete="email" placeholder="you@yourbusiness.com.au">
                 <label for="qr-contact-website">Website <span class="qr-optional">optional</span></label><input id="qr-contact-website" type="text" autocomplete="url" placeholder="https://yourbusiness.com.au">
-                <p class="qr-field-help">Creates a vCard that scanners can save to their contacts.</p>
+                <p class="qr-field-help">Keep the list short for a simpler pattern. Test that the name and number save correctly on a phone.</p>
               </div>
             </form>
+            <a class="qr-guide-link qr-preview-link" href="#qr-downloads">Jump to preview and downloads <span aria-hidden="true">↓</span></a>
           </div>
 
           <div class="qr-panel qr-style-panel">
@@ -190,7 +193,7 @@
           </div>
         </div>
 
-        <aside class="qr-preview-panel qr-panel" aria-labelledby="qr-preview-title">
+        <aside class="qr-preview-panel qr-panel" id="qr-downloads" aria-labelledby="qr-preview-title">
           <div class="qr-panel-heading"><div><span class="qr-step">STEP 03</span><h3 id="qr-preview-title">Your QR code</h3></div><span id="qr-status-chip" class="qr-status-chip">READY</span></div>
           <div class="qr-preview-frame"><canvas id="qr-preview" width="512" height="512" role="img" aria-label="Preview of your generated QR code"></canvas><span class="qr-preview-watermark" aria-hidden="true">VIVIDEX / QR</span></div>
           <p id="qr-feedback" class="qr-feedback" aria-live="polite">Your QR code is ready. Change any setting to update it.</p>
@@ -201,23 +204,23 @@
           </div>
           <div class="qr-preview-divider"></div>
           <p class="qr-preview-footnote"><span class="qr-lock" aria-hidden="true">◇</span> Generated locally. Your content isn't uploaded or stored by Vividex.</p>
-          <p class="qr-preview-footnote qr-test-note">Before printing: scan your finished code on at least two phones.</p>
+          <p class="qr-preview-footnote qr-test-note">Printing a business card? <a class="qr-guide-link" href="#print-guide">Check your artwork before you order.</a></p>
         </aside>
       </div>
     </section>
 
     <section class="qr-information" aria-labelledby="qr-explain-title">
-      <div class="qr-info-intro"><span class="section-label">02 — Good to know</span><h2 id="qr-explain-title" class="qr-section-title">Simple by design.<br><span>Useful in the real world.</span></h2></div>
+      <div class="qr-info-intro" id="print-guide"><span class="section-label">02 — Print guide</span><h2 id="qr-explain-title" class="qr-section-title">How to print a QR code<br><span>on a business card.</span></h2></div>
       <div class="qr-info-grid">
-        <article class="qr-info-card"><span class="qr-info-number">01</span><h3>Free means free.</h3><p>Create as many static QR codes as you need. No subscriptions, watermarks, accounts or hidden fees.</p></article>
-        <article class="qr-info-card"><span class="qr-info-number">02</span><h3>Made for the long run.</h3><p>Static codes do not have an expiry timer. A website QR code works for as long as its destination remains available.</p></article>
-        <article class="qr-info-card"><span class="qr-info-number">03</span><h3>Keep your data yours.</h3><p>The content is encoded directly on your device. Vividex does not receive or save the URLs, messages or Wi-Fi passwords you enter.</p></article>
+        <article class="qr-info-card"><span class="qr-info-number">01</span><h3>Choose what a scan does</h3><p>Use a <a class="qr-guide-link" href="#business-card">vCard QR code</a> so customers can save your details. If your details change often, <a class="qr-guide-link" href="#website">link to your website</a> and keep the same address when you update the page.</p></article>
+        <article class="qr-info-card"><span class="qr-info-number">02</span><h3>Place the SVG in your artwork</h3><p>Choose a dark pattern on white and download the SVG. Keep it square. The file includes a clear border four small squares wide on each side. Leave that space free of text, graphics and trim lines.</p></article>
+        <article class="qr-info-card"><span class="qr-info-number">03</span><h3>Test a printed proof</h3><p>Print one card at actual size. Scan it on two phones and check the saved contact or the page that opens. If either phone struggles, enlarge the code or remove the centre logo and test again.</p></article>
       </div>
       <div class="qr-faq" aria-labelledby="qr-faq-title">
         <h2 id="qr-faq-title">Questions, answered.</h2>
         <details><summary>Do these QR codes expire?</summary><p>No. Static codes embed their content directly and have no built-in expiration. If the destination website changes or goes offline, that destination may stop working.</p></details>
-        <details><summary>Can I change the destination after printing?</summary><p>Not with a static QR code. To change a destination later, you'd need to generate a new code. Editable destinations and analytics may be available in a future dynamic QR service.</p></details>
-        <details><summary>Which download should I use for printing?</summary><p>SVG is ideal for print because it scales without losing sharpness. PNG works well for websites, signs and documents. Keep a clear margin around the code and test it with a phone before printing.</p></details>
+        <details><summary>Can I change the details after printing?</summary><p>A printed vCard always contains the details you entered. If your number changes, create and print a new code. A website QR code always opens the same address, but you can edit the page at that address.</p></details>
+        <details><summary>Should I download SVG or PNG for print?</summary><p>Choose SVG if your printer accepts it. The QR pattern stays sharp when resized. If you need a PNG, select 2048 × 2048 px under PNG resolution and check the final artwork with your printer.</p></details>
         <details><summary>Does Vividex store my QR code content?</summary><p>No. This tool runs in your browser and does not send the entered content to a generation server. Downloads are created on your device.</p></details>
       </div>
     </section>

@@ -23,6 +23,8 @@
   const maxPayloadBytes = 1200;
   const quietZone = 4;
   const utf8 = new TextEncoder();
+  // Only these public format names belong in a link. Keep every field value local.
+  const shortcutTypes = new Map([['#website', 'url'], ['#business-card', 'contact']]);
 
   let activeType = 'url';
   let qrMatrix = null;
@@ -203,6 +205,8 @@
   }
 
   function generate() {
+    clearTimeout(renderTimer);
+    renderTimer = null;
     try {
       if (typeof qrcode !== 'function') fail('The QR engine could not load. Refresh the page and try again.');
       const next=buildPayload();
@@ -248,8 +252,17 @@
     generate();
   }
 
+  function chooseTab(type, focus=false) {
+    selectTab(type, focus);
+    // A manual tab change should not leave a bookmark for the previous format.
+    if (shortcutTypes.has(location.hash)) {
+      const hash = type === 'contact' ? '#business-card' : type === 'url' ? '#website' : '';
+      history.replaceState(history.state, '', location.pathname + location.search + hash);
+    }
+  }
+
   tabs.forEach((tab,index)=>{
-    tab.addEventListener('click',()=>selectTab(tab.dataset.qrType));
+    tab.addEventListener('click',()=>chooseTab(tab.dataset.qrType));
     tab.addEventListener('keydown',e=>{
       let selected=index;
       if(e.key==='ArrowRight') selected=(index+1)%tabs.length;
@@ -258,8 +271,13 @@
       else if(e.key==='End') selected=tabs.length-1;
       else return;
       e.preventDefault();
-      selectTab(tabs[selected].dataset.qrType,true);
+      chooseTab(tabs[selected].dataset.qrType,true);
     });
+  });
+
+  window.addEventListener('hashchange', ()=>{
+    const type = shortcutTypes.get(location.hash);
+    if (type && type !== activeType) selectTab(type);
   });
 
   function updateWifiControls() {
@@ -389,17 +407,20 @@
   }
 
   pngButton.addEventListener('click',()=>{
+    if(renderTimer !== null) generate();
     if(!qrMatrix) return;
     const size=Number(byId('qr-png-size').value) || 1024;
+    const filename='vividex-qr-'+activeType+'.png';
     const target=document.createElement('canvas');
     paint(qrMatrix,target,size);
     target.toBlob(blob=>{
-      if(blob) downloadBlob(blob,'vividex-qr-'+activeType+'.png');
+      if(blob) downloadBlob(blob,filename);
       else feedback.textContent='Unable to export PNG. Try the SVG download instead.';
     },'image/png');
   });
 
   svgButton.addEventListener('click',()=>{
+    if(renderTimer !== null) generate();
     if(!qrMatrix) return;
     const svg=createSVG();
     if(svg) downloadBlob(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),'vividex-qr-'+activeType+'.svg');
@@ -407,5 +428,5 @@
 
   updateWifiControls();
   syncColours();
-  selectTab('url');
+  selectTab(shortcutTypes.get(location.hash) || 'url');
 })();

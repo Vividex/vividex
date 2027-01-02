@@ -13,9 +13,17 @@
 .qr-hero h1 {font:700 clamp(3.2rem,6.6vw,6.8rem)/.99 var(--fd); letter-spacing:-.065em;max-width:920px;margin:28px 0 25px;}
 .qr-hero h1 span { color: #64a3ff; }
 .qr-hero-lead {max-width:710px;font-size:clamp(.95rem,1.45vw,1.16rem);line-height:1.85;color:#b1bfd2;}
-.qr-hero-points{display:flex;gap:24px;flex-wrap:wrap;margin-top:34px;color:#c4d0df;font-size:.83rem;}
-.qr-hero-points span{display:inline-flex;align-items:center;gap:9px;}
-.qr-hero-points i{color:#3d8cfc;font-style:normal;font-size:1rem;}
+.qr-shortcuts{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:30px;font-size:.91rem;font-weight:600;}
+.qr-shortcuts a{display:inline-flex;align-items:center;justify-content:space-between;gap:20px;min-height:48px;padding:10px 18px;}
+.qr-shortcuts a:not(.qr-guide-link){border:1px solid #375681;border-radius:9px;background:#101e35;}
+.qr-shortcuts a:first-child{background:linear-gradient(110deg,#094ace,#0965dd);border-color:#337eff;}
+.qr-shortcuts a:not(.qr-guide-link):hover{border-color:#8abaff;}
+.qr-shortcuts span{font-size:1.06rem;}
+.qr-guide-link{color:#93c6ff;text-decoration:underline;text-underline-offset:.23em;text-decoration-thickness:1px;}
+.qr-guide-link:hover{color:#fff;}
+.qr-preview-link{display:none;}
+.qr-vcard-help{font-size:.87rem;line-height:1.6;color:#becce0;}
+.qr-page :is(#website,#business-card,#qr-downloads,#print-guide){scroll-margin-top:110px;}
 .qr-hero-decoration {position:absolute;right:-14%;top:15%;width:min(47vw,650px);aspect-ratio:1;z-index:0;opacity:.4;pointer-events:none;transform:rotate(-8deg);}
 .qr-deco-frame{height:100%;width:100%;border:1px solid rgba(21,112,255,.26);border-radius:50%;box-shadow:0 0 120px rgba(0,68,255,.1),inset 0 0 95px rgba(0,76,255,.05);padding:19%; }
 .qr-deco-grid{width:100%;height:100%;background-image:linear-gradient(90deg,transparent 93%,rgba(69,145,255,.23) 93%),linear-gradient(0deg,transparent 93%,rgba(69,145,255,.23) 93%);background-size:15% 15%;transform:rotate(15deg);border-radius:16%;border:1px solid rgba(28,118,255,.17); }
@@ -33,7 +41,7 @@
 .qr-panel-heading h3{font:600 clamp(1.1rem,1.7vw,1.5rem)/1.18 var(--fd);letter-spacing:-.026em;margin-top:8px;}
 .qr-step{font:600 .66rem/1 var(--fd);letter-spacing:.16em;color:#5795ff;}
 .qr-panel-aside{color:#7f91ac;font-size:.73rem;white-space:nowrap;}
-.qr-tabs{display:flex;flex-wrap:nowrap;gap:7px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(86,135,208,.6) transparent;margin:-5px -5px 22px;padding:5px 5px 12px;}
+.qr-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px;}
 .qr-tab{border:1px solid rgba(119,148,187,.24);border-radius:8px;color:#a5b4ca;padding:10px 14px;background:#101827;font-size:.79rem;font-weight:500;white-space:nowrap;transition:border-color .2s,color .2s,background .2s;}
 .qr-tab:hover{border-color:rgba(106,165,255,.65);color:#fff;}
 .qr-tab.is-selected{background:rgba(27,84,167,.32);border-color:#387ef6;color:#fff;box-shadow:inset 0 0 0 1px rgba(39,118,255,.16);}
@@ -120,12 +128,16 @@
 @media(max-width:1050px){
   .qr-builder-grid{grid-template-columns:minmax(0,1fr);}
   .qr-preview-panel{position:relative;top:auto;max-width:660px;margin:0 auto;width:100%;}
+  .qr-preview-link{display:inline-flex;gap:6px;align-items:center;min-height:44px;margin-top:10px;font-size:.85rem;}
 }
 @media(max-width:700px){
   .qr-hero{padding-top:68px;padding-bottom:70px;}
   .qr-hero-decoration{opacity:.2;right:-30%;top:28%;width:90vw;}
   .qr-hero h1{letter-spacing:-.047em;}
-  .qr-hero-points{gap:11px 20px;}
+  .qr-shortcuts{display:grid;grid-template-columns:minmax(0,1fr);max-width:365px;gap:10px;}
+  .qr-shortcuts .qr-guide-link{justify-content:center;}
+  .qr-tab{padding:10px 12px;min-height:44px;}
+  .qr-fields input:not([type=checkbox]),.qr-fields textarea,.qr-fields select,.qr-style-panel select{font-size:1rem;}
   .qr-workspace{padding-top:75px;}
   .qr-personal-grid,.qr-input-row{grid-template-columns:1fr;}
   .qr-settings-row{gap:17px;}
@@ -138,12 +150,15 @@
   .qr-page .footer-nav{display:flex;flex-wrap:wrap;gap:13px 20px;}
   .qr-page .footer-legal{display:flex;flex-wrap:wrap;gap:10px 20px;}
 }
+@media(max-width:420px){
+  .qr-download-actions{grid-template-columns:1fr;}
+}
 @media(max-width:380px){
   .qr-hero h1{font-size:2.95rem;}
   .qr-panel{padding:18px;}
-  .qr-download-actions{grid-template-columns:1fr;}
   .qr-status-chip{font-size:.58rem;}
 }
 @media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
   .qr-tab,.qr-swatch,.qr-download-actions button,.qr-file-button{transition:none;}
 }
