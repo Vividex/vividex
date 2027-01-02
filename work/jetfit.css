@@ -53,12 +53,13 @@ h1 { font-size: 14.6cqi; }
   border-top: 1px solid #273956; background: #0a1425; padding: 10px 18px;
 }
 .detail b { color: var(--cyan); font-size: 1.2rem; }
-.crop { aspect-ratio: 2.6; position: relative; overflow: hidden; }
+.crop { aspect-ratio: 2.9; position: relative; overflow: hidden; }
 .crop img { position: absolute; max-width: none; }
 /* Show the matched session or check-in counts at a readable scale. */
-.plan-detail img { width: 182%; top: -192%; left: -34%; }
-.phone-detail img { width: 93%; top: -62%; left: 3.5%; }
-.review-detail img { width: 118%; left: -16.8%; top: -10%; }
+.plan-detail img { width: 188%; top: -240%; left: -37%; }
+.phone-detail img { width: 100%; top: -89%; left: 0; }
+.review-detail .crop { aspect-ratio: 4.05; }
+.review-detail img { width: 234%; left: -133.5%; top: -74%; }
 .story a, .product a {
   text-decoration: underline; text-underline-offset: .25em;
   text-decoration-color: #327dff; color: white;
