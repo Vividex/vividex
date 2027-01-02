@@ -388,6 +388,7 @@ img { display: block; max-width: 100%; }
   color: #afbdd0; font-size: 0.9rem; line-height: 1.65;
   margin-bottom: 22px; flex-grow: 1;
 }
+.cat-actions { display: flex; flex-wrap: wrap; gap: 14px 24px; }
 .cat-link {
   align-self: flex-start; border-bottom: 1px solid #2b75ff; padding-bottom: 5px;
   color: #fff; font-size: 0.87rem; font-weight: 600;
