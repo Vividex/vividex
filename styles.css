@@ -201,7 +201,7 @@ img { display: block; max-width: 100%; }
   transition: background 0.2s;
 }
 .srv-row:hover { background: rgba(255,255,255,0.02); }
-.srv-row.active { background: rgba(0,217,255,0.03); }
+.srv-list details[open] > .srv-row { background: rgba(0,217,255,0.03); }
 .srv-num {
   font-family: var(--fd); font-size: 0.68rem; font-weight: 700;
   color: var(--dim); letter-spacing: 0.1em;
@@ -210,30 +210,25 @@ img { display: block; max-width: 100%; }
   font-family: var(--fd); font-size: clamp(1.3rem, 2.5vw, 2.2rem);
   font-weight: 700; transition: color 0.2s;
 }
-.srv-row:hover .srv-name, .srv-row.active .srv-name { color: var(--cyan); }
+.srv-row:hover .srv-name, .srv-list details[open] > .srv-row .srv-name { color: var(--cyan); }
 .srv-meta { font-size: 0.8rem; color: var(--dim); }
 .srv-arrow {
   font-size: 1.2rem; color: var(--dim); text-align: right;
   transition: color 0.2s, transform 0.2s var(--ease);
 }
-.srv-row:hover .srv-arrow, .srv-row.active .srv-arrow {
+.srv-row:hover .srv-arrow, .srv-list details[open] > .srv-row .srv-arrow {
   color: var(--cyan); transform: translate(3px, -3px);
 }
-.srv-panel {
-  overflow: hidden; max-height: 0;
-  transition: max-height 0.4s var(--ease), opacity 0.3s;
-  opacity: 0;
-}
-.srv-panel.open { max-height: 200px; opacity: 1; }
+.srv-row { list-style: none; }
+.srv-row::-webkit-details-marker { display: none; }
+.srv-row:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.srv-list details[open] > .srv-row .srv-arrow { transform: rotate(90deg); }
+.srv-panel-inner .project-link { display: inline-block; margin-top: 12px; }
 .srv-panel-inner {
   padding: 24px 0 24px 72px;
   border-bottom: 1px solid var(--line);
 }
-.srv-panel-title {
-  font-family: var(--fd); font-size: 0.75rem; font-weight: 700;
-  color: var(--cyan); letter-spacing: 0.1em; text-transform: uppercase;
-  margin-bottom: 10px;
-}
+@media (max-width: 640px) { .srv-panel-inner { padding-left: 0; } }
 .srv-panel-desc { color: #9db0c8; font-size: 1rem; line-height: 1.75; max-width: 640px; }
 
 /* ══ WORK / SHOWCASE ══ */

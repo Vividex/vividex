@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Vividex designs and builds websites, web applications and custom software for businesses Australia-wide.">
-  <meta property="og:title" content="Vividex | Web Design & Software Development">
-  <meta property="og:description" content="Professional websites, web apps and custom software for businesses Australia-wide.">
+  <meta name="description" content="Vividex builds websites, web apps and custom software for Australian businesses. Explore our work and book a free one-hour consultation.">
+  <meta property="og:title" content="Web Design &amp; Custom Software Development Australia | Vividex">
+  <meta property="og:description" content="Vividex builds websites, web apps and custom software for Australian businesses. Explore our work and book a free one-hour consultation.">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:site_name" content="Vividex">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vividex.au/">
   <meta property="og:image" content="https://vividex.au/assets/vividex-link-preview.jpg">
@@ -15,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#05070b">
   <meta name="google-site-verification" content="6Z0rqZn6SbmBBxneNiJGStjnxknbRWDVysM5qJ7TdhY">
-  <title>Vividex | Web Design & Software Development</title>
+  <title>Web Design &amp; Custom Software Development Australia | Vividex</title>
   <link rel="canonical" href="https://vividex.au/">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -23,6 +25,75 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500..700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://vividex.au/#organisation",
+      "@type": "Organization",
+      "name": "Vividex",
+      "url": "https://vividex.au/",
+      "logo": "https://vividex.au/assets/vividex-logo-transparent.png",
+      "email": "info@vividex.au",
+      "telephone": "+61242109815",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Australia"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Website design",
+              "provider": {
+                "@id": "https://vividex.au/#organisation"
+              },
+              "url": "https://vividex.au/#services"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Web application development",
+              "provider": {
+                "@id": "https://vividex.au/#organisation"
+              },
+              "url": "https://vividex.au/#services"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Custom software development",
+              "provider": {
+                "@id": "https://vividex.au/#organisation"
+              },
+              "url": "https://vividex.au/#services"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://vividex.au/#website",
+      "url": "https://vividex.au/",
+      "name": "Vividex",
+      "publisher": {
+        "@id": "https://vividex.au/#organisation"
+      },
+      "inLanguage": "en-AU"
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 
@@ -113,31 +184,43 @@
         <span class="section-label">01 — Services</span>
         <h2 class="section-h2">What we build.</h2>
       </div>
-      <div class="srv-list" role="list">
-        <div class="srv-row" role="listitem" tabindex="0" data-title="Website Design" data-desc="Professional websites built around your business — service sites, landing pages, booking integrations, and online stores. No marketplace templates. Every site is designed and coded for your specific audience.">
-          <span class="srv-num">01</span>
-          <span class="srv-name">Website Design</span>
-          <span class="srv-meta">Brochure · Landing · eCommerce</span>
-          <span class="srv-arrow">↗</span>
-        </div>
-        <div class="srv-row" role="listitem" tabindex="0" data-title="Web Applications" data-desc="Custom web apps and SaaS tools built from the ground up. Client portals, internal dashboards, subscription products, multi-tenant platforms — complex builds are where we're most at home.">
-          <span class="srv-num">02</span>
-          <span class="srv-name">Web Applications</span>
-          <span class="srv-meta">SaaS · Portals · Dashboards</span>
-          <span class="srv-arrow">↗</span>
-        </div>
-        <div class="srv-row" role="listitem" tabindex="0" data-title="Custom Software" data-desc="Purpose-built tools for specific business problems. Time tracking systems, booking platforms, workflow automation, reporting tools, desktop applications — if a spreadsheet is slowing you down, we can build something better.">
-          <span class="srv-num">03</span>
-          <span class="srv-name">Custom Software</span>
-          <span class="srv-meta">Automation · Desktop · Integrations</span>
-          <span class="srv-arrow">↗</span>
-        </div>
-      </div>
-      <div class="srv-panel" id="srv-panel" aria-live="polite">
-        <div class="srv-panel-inner">
-          <p class="srv-panel-title" id="srv-panel-title"></p>
-          <p class="srv-panel-desc" id="srv-panel-desc"></p>
-        </div>
+      <div class="srv-list">
+        <details name="service">
+          <summary class="srv-row">
+            <span class="srv-num" aria-hidden="true">01</span>
+            <span class="srv-name">Website Design</span>
+            <span class="srv-meta">Brochure · Landing · eCommerce</span>
+            <span class="srv-arrow" aria-hidden="true">↗</span>
+          </summary>
+          <div class="srv-panel-inner">
+            <p class="srv-panel-desc">We design and build websites for Australian businesses, from a single campaign landing page to an online store. Customers can explore your services, book a time or request a quote from their phone.</p>
+            <a class="project-link" href="#contact">Discuss your website ↗</a>
+          </div>
+        </details>
+        <details name="service">
+          <summary class="srv-row">
+            <span class="srv-num" aria-hidden="true">02</span>
+            <span class="srv-name">Web Applications</span>
+            <span class="srv-meta">SaaS · Portals · Dashboards</span>
+            <span class="srv-arrow" aria-hidden="true">↗</span>
+          </summary>
+          <div class="srv-panel-inner">
+            <p class="srv-panel-desc">We build client portals, dashboards and subscription software. See how coaches use JetFit to plan workouts and how students practise maths in Learn with Mentor.</p>
+            <a class="project-link" href="#work">Explore our web apps ↗</a>
+          </div>
+        </details>
+        <details name="service">
+          <summary class="srv-row">
+            <span class="srv-num" aria-hidden="true">03</span>
+            <span class="srv-name">Custom Software</span>
+            <span class="srv-meta">Automation · Desktop · Integrations</span>
+            <span class="srv-arrow" aria-hidden="true">↗</span>
+          </summary>
+          <div class="srv-panel-inner">
+            <p class="srv-panel-desc">We build desktop applications and connect the tools your team uses. If staff copy timesheets into a spreadsheet to prepare invoices, we can turn that process into a single workflow.</p>
+            <a class="project-link" href="#contact">Discuss your workflow ↗</a>
+          </div>
+        </details>
       </div>
     </section>
 
