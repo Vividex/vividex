@@ -57,9 +57,9 @@ h1 { font-size: 14.6cqi; }
 .crop img { position: absolute; max-width: none; }
 /* Show the matched session or check-in counts at a readable scale. */
 .plan-detail img { width: 188%; top: -240%; left: -37%; }
-.phone-detail img { width: 100%; top: -89%; left: 0; }
+.phone-detail img { width: 100%; top: -94.5%; left: 0; }
 .review-detail .crop { aspect-ratio: 4.05; }
-.review-detail img { width: 234%; left: -133.5%; top: -74%; }
+.review-detail img { width: 234%; left: -133.5%; top: -70%; }
 .story a, .product a {
   text-decoration: underline; text-underline-offset: .25em;
   text-decoration-color: #327dff; color: white;
