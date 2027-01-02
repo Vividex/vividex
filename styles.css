@@ -688,3 +688,15 @@ select option { background: #070c14; color: var(--white); }
   .nav-mobile-toggle { width: 39px; height: 38px; flex-basis: 39px; }
   .nav-mobile-actions { gap: 8px; }
 }
+
+/* Service links remain available when the main footer collapses. */
+.service-directory {
+  display: flex; flex-wrap: wrap; gap: 12px 32px;
+  padding-bottom: 22px; margin-bottom: 24px;
+  border-bottom: 1px solid var(--line); color: #b7c6dc; font-size: .9rem;
+}
+.service-directory a:hover, .service-directory a:focus-visible { color: var(--cyan); }
+@media (max-width: 640px) {
+  .service-directory { flex-direction: column; align-items: flex-start; gap: 0; }
+  .service-directory a { padding: 10px 0; }
+}

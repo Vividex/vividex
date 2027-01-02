@@ -7,7 +7,7 @@
       "permanent": true
     },
     {
-      "source": "/:page(qr-generator|privacy|terms|games/undead-nightfall)",
+      "source": "/:page(qr-generator|privacy|terms|games/undead-nightfall|services/web-design|services/web-app-development|services/custom-software-development)",
       "has": [{ "type": "host", "value": "www.vividex.au" }],
       "destination": "https://vividex.au/:page",
       "permanent": true
