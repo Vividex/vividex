@@ -149,18 +149,17 @@
           <h2 class="section-h2">Products we've built.</h2>
         </div>
 
-        <div class="catalogue-nav" aria-label="Browse featured projects">
-          <span class="cat-counter" aria-hidden="true"><span id="work-catalogue-index">01</span><span class="cat-count-total"> / 03</span></span>
-          <div class="cat-progress" role="progressbar" aria-label="Featured project" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="work-catalogue-progress">
-            <span class="cat-progress-fill" id="work-catalogue-progress-fill"></span>
-          </div>
-          <button class="cat-arrow cat-prev" type="button" aria-label="Previous project" data-target="work-catalogue" disabled>←</button>
-          <button class="cat-arrow cat-next" type="button" aria-label="Next project" data-target="work-catalogue">→</button>
-          <p class="cat-status sr-only" aria-live="polite" aria-atomic="true" id="work-catalogue-status"></p>
+        <div class="catalogue-nav" role="group" aria-label="Choose a project">
+          <button type="button" aria-current="true">Learn with Mentor</button>
+          <button type="button">JetFit</button>
+          <button type="button">TimeWiseHub</button>
+          <p class="sr-only" aria-live="polite" aria-atomic="true" id="work-catalogue-status"></p>
         </div>
       </div>
 
       <div class="catalogue" id="work-catalogue" role="region" aria-roledescription="carousel" aria-label="Featured Vividex projects">
+        <button class="cat-arrow cat-prev" type="button" aria-label="Previous project" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="cat-arrow cat-next" type="button" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <div class="catalogue-stage" tabindex="0" aria-label="Scroll featured projects horizontally">
           <article class="cat-card is-active" role="group" aria-roledescription="slide" aria-label="1 of 3: Learn with Mentor">
             <div class="cat-shot">
@@ -174,19 +173,7 @@
             </div>
           </article>
 
-          <article class="cat-card" role="group" aria-roledescription="slide" aria-label="2 of 3: TimeWiseHub">
-            <div class="cat-shot">
-              <img src="assets/timewisehub-dashboard.png" alt="Actual TimeWiseHub dashboard showing sessions, clients, actions, and tasks" loading="lazy" width="1920" height="1020" draggable="false">
-            </div>
-            <div class="cat-caption">
-              <div class="cat-tags"><span>SaaS</span><span>Web Application</span><span>Desktop App</span></div>
-              <h3 class="cat-name">TimeWiseHub</h3>
-              <p class="cat-desc">A cloud-based productivity platform for Australian businesses. Time tracking, expense management, invoicing, leave requests, and team oversight — with a companion Windows desktop app.</p>
-              <a class="cat-link" href="https://timewisehub.com.au" target="_blank" rel="noopener noreferrer">Visit TimeWiseHub ↗</a>
-            </div>
-          </article>
-
-          <article class="cat-card" role="group" aria-roledescription="slide" aria-label="3 of 3: JetFit">
+          <article class="cat-card" role="group" aria-roledescription="slide" aria-label="2 of 3: JetFit">
             <div class="cat-shot cat-shot-set" id="jetfit-views">
               <img class="is-shown" src="assets/jetfit-coach-dashboard.webp" alt="JetFit coach dashboard showing a coach's clients, their latest check-ins and who needs attention." loading="lazy" width="1920" height="1200" draggable="false">
               <img src="assets/jetfit-program.webp" alt="JetFit program page showing a four-day strength program laid out by day of the week." loading="lazy" width="1920" height="1200" draggable="false">
@@ -204,10 +191,20 @@
               <a class="cat-link" href="https://jetfit.com.au" target="_blank" rel="noopener noreferrer">Visit JetFit ↗</a>
             </div>
           </article>
+
+          <article class="cat-card" role="group" aria-roledescription="slide" aria-label="3 of 3: TimeWiseHub">
+            <div class="cat-shot">
+              <img src="assets/timewisehub-dashboard.png" alt="Actual TimeWiseHub dashboard showing sessions, clients, actions, and tasks" loading="lazy" width="1920" height="1020" draggable="false">
+            </div>
+            <div class="cat-caption">
+              <div class="cat-tags"><span>SaaS</span><span>Web Application</span><span>Desktop App</span></div>
+              <h3 class="cat-name">TimeWiseHub</h3>
+              <p class="cat-desc">A cloud-based productivity platform for Australian businesses. Time tracking, expense management, invoicing, leave requests, and team oversight — with a companion Windows desktop app.</p>
+              <a class="cat-link" href="https://timewisehub.com.au" target="_blank" rel="noopener noreferrer">Visit TimeWiseHub ↗</a>
+            </div>
+          </article>
         </div>
       </div>
-      <p class="cat-hint">Swipe, scroll horizontally, or use the arrows to explore projects.</p>
-
       <div class="more-projects">
         <div class="mp-text">
           <strong>Have something in mind?</strong>

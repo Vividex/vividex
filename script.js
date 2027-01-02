@@ -48,15 +48,14 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   const nav = document.querySelector('.work .catalogue-nav');
   if (!nav || !cards.length) return;
 
-  const previous = nav.querySelector('.cat-prev');
-  const next = nav.querySelector('.cat-next');
-  const count = document.getElementById('work-catalogue-index');
-  const fill = document.getElementById('work-catalogue-progress-fill');
-  const progress = document.getElementById('work-catalogue-progress');
+  const names = Array.from(nav.querySelectorAll('button'));
+  const previous = gallery.querySelector('.cat-prev');
+  const next = gallery.querySelector('.cat-next');
   const status = document.getElementById('work-catalogue-status');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
   let pendingFrame = null;
+  let heading = null;   // where a press is sliding to; the names don't flicker through the ones it passes
 
   function positions() {
     return cards.map(card => card.offsetLeft - cards[0].offsetLeft);
@@ -65,11 +64,13 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   function render(index) {
     current = index;
     cards.forEach((card, i) => card.classList.toggle('is-active', i === index));
+    names.forEach((name, i) => i === index ? name.setAttribute('aria-current', 'true') : name.removeAttribute('aria-current'));
+    // An arrow with nowhere to go is hidden, so the keyboard moves to the other one.
+    const focused = document.activeElement;
     previous.disabled = index === 0;
     next.disabled = index === cards.length - 1;
-    count.textContent = String(index + 1).padStart(2, '0');
-    fill.style.width = ((index + 1) / cards.length * 100) + '%';
-    progress.setAttribute('aria-valuenow', String(index + 1));
+    if (focused === previous && previous.disabled) next.focus({ preventScroll: true });
+    if (focused === next && next.disabled) previous.focus({ preventScroll: true });
     const title = cards[index].querySelector('.cat-name');
     status.textContent = 'Project ' + (index + 1) + ' of ' + cards.length + ': ' + (title ? title.textContent : '');
   }
@@ -77,6 +78,10 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   function sync() {
     pendingFrame = null;
     const stops = positions();
+    if (heading !== null) {
+      if (Math.abs(stops[heading] - rail.scrollLeft) > 2) return;
+      heading = null;
+    }
     const closest = stops.reduce((best, stop, i) =>
       Math.abs(stop - rail.scrollLeft) < Math.abs(stops[best] - rail.scrollLeft) ? i : best, 0);
     if (closest !== current) render(closest);
@@ -84,6 +89,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 
   function goTo(index) {
     const safe = Math.min(cards.length - 1, Math.max(0, index));
+    heading = safe;
     render(safe);
     rail.scrollTo({
       left: positions()[safe],
@@ -93,6 +99,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 
   previous.addEventListener('click', () => goTo(current - 1));
   next.addEventListener('click', () => goTo(current + 1));
+  names.forEach((name, i) => name.addEventListener('click', () => goTo(i)));
   rail.addEventListener('keydown', event => {
     if (event.key === 'ArrowRight') { event.preventDefault(); goTo(current + 1); }
     else if (event.key === 'ArrowLeft') { event.preventDefault(); goTo(current - 1); }
@@ -100,7 +107,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   rail.addEventListener('scroll', () => {
     if (pendingFrame === null) pendingFrame = requestAnimationFrame(sync);
   }, { passive: true });
-  window.addEventListener('resize', sync, { passive: true });
+  ['wheel', 'touchstart', 'pointerdown'].forEach(type => rail.addEventListener(type, () => { heading = null; }, { passive: true }));
+  window.addEventListener('resize', () => { heading = null; sync(); }, { passive: true });
 
   render(0);
 })();
